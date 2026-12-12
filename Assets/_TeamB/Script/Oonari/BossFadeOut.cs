@@ -7,12 +7,10 @@ public class BossFadeOut : MonoBehaviour
 {
     public Image fadeImage; //”’‰æ‘œ
 
-    public float fadeSpeed = -1.0f; //‘¬‚³’²ß
-
+    public float fadeSpeed = 1.0f; //‘¬‚³’²ß
     private bool isFadeOut = false;
-
+    private bool check = false;
     public BossLapCount bosslapcount;
-
 
 
     private void Start()
@@ -20,9 +18,20 @@ public class BossFadeOut : MonoBehaviour
         Color fadeColor = fadeImage.color;
         fadeColor.a = 0;
         fadeImage.color = fadeColor;
-        FadeOut();
-
-
+      
+    }
+    private void Update()
+    {
+        if (check == true)
+        {
+            return;
+        }
+        if (bosslapcount.lapCount > 1)
+        {
+            check = true;
+            Debug.Log("hule-doaut");
+            FadeOut();
+        }
     }
     private void FadeOut()
     {
